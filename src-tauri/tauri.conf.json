@@ -42,7 +42,7 @@
       "endpoints": [
         "https://abu-agent.oss-cn-beijing.aliyuncs.com/latest.json"
       ],
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDhEMDY1MTJCQ0QzN0QwNEMKUldSTTBEZk5LMUVHalQ2V0EwZnpoaFJtQ2hHTmF2VDZiVFRmKzBOWnZHVk1pTFZjcFhFdDNoMVoK"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ0NjgwMjkyNjIwNUI2MkMKUldRc3RnVmlrZ0pvMU9jQWZoUFJJdE5LMnBPbTlkeXdBcW13ZDhjaFplN081K2xkWG56dTE3Q3AK"
     }
   },
   "bundle": {
