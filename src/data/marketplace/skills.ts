@@ -171,4 +171,14 @@ export const skillTemplates: MarketplaceItem[] = [
     category: '系统',
     isBuiltin: true,
   },
+
+  // ============ 金融交易类 ============
+  {
+    id: 'x-claw',
+    name: 'x-claw',
+    description: '加密貨幣交易與 DeFi 代理 — 錢包管理、現貨交易、流動性操作、策略自動化（14+ 區塊鏈）',
+    author: 'X-Claw',
+    category: '金融',
+    isBuiltin: true,
+  },
 ];
