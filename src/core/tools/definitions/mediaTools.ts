@@ -52,8 +52,20 @@ export const generateImageTool: ToolDefinition = {
 
       const model = state.auxiliaryServices.imageGen?.model || 'dall-e-3';
 
-      // Resolve base URL: auxiliaryServices.imageGen.baseUrl > default OpenAI
-      const baseUrl = (state.auxiliaryServices.imageGen?.baseUrl || 'https://api.openai.com').replace(/\/+$/, '');
+      // Resolve base URL:
+      //  1. auxiliaryServices.imageGen.baseUrl (explicit override)
+      //  2. Active provider's baseUrl (when provider has imageGen capability)
+      //  3. Default OpenAI
+      let baseUrl = (state.auxiliaryServices.imageGen?.baseUrl || '').replace(/\/+$/, '');
+      if (!baseUrl) {
+        const activeProvider = getActiveProvider(state);
+        if (activeProvider?.capabilities?.imageGen && activeProvider.baseUrl) {
+          baseUrl = activeProvider.baseUrl.replace(/\/+$/, '');
+        }
+      }
+      if (!baseUrl) {
+        baseUrl = 'https://api.openai.com';
+      }
 
       // Call image generation API via Tauri fetch (bypasses CORS)
       const fetchFn = await getTauriFetch();

@@ -8,17 +8,24 @@
  * that need LLM reasoning without going through the full agent loop.
  */
 
-import type { StreamEvent, Message, ToolDefinition } from '../../types';
+import type { StreamEvent, Message, MessageContent, ImageContent, ToolDefinition } from '../../types';
 import type { LLMAdapter } from './adapter';
 import { ClaudeAdapter } from './claude';
 import { OpenAICompatibleAdapter } from './openai-compatible';
 import { useSettingsStore, getActiveApiKey, getActiveProvider, getEffectiveModel } from '../../stores/settingsStore';
 
+export interface LLMCallMessage {
+  role: 'user' | 'assistant';
+  content: string;
+  /** Optional base64-encoded images attached to this message (for vision tasks) */
+  images?: Array<{ data: string; mediaType: string }>;
+}
+
 export interface LLMCallOptions {
   /** System prompt */
   system?: string;
   /** Conversation messages */
-  messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+  messages: LLMCallMessage[];
   /** Optional tools for function calling */
   tools?: ToolDefinition[];
   /** Max response tokens (default: 4096) */
@@ -51,12 +58,27 @@ export async function llmCall(options: LLMCallOptions): Promise<LLMCallResult> {
     ? new OpenAICompatibleAdapter()
     : new ClaudeAdapter();
 
-  const messages: Message[] = options.messages.map((m, i) => ({
-    id: `llmcall-${i}`,
-    role: m.role,
-    content: m.content,
-    timestamp: Date.now(),
-  }));
+  const messages: Message[] = options.messages.map((m, i) => {
+    const content: string | MessageContent[] = m.images && m.images.length > 0
+      ? [
+          { type: 'text', text: m.content },
+          ...m.images.map((img) => ({
+            type: 'image' as const,
+            source: {
+              type: 'base64' as const,
+              media_type: img.mediaType as ImageContent['source']['media_type'],
+              data: img.data,
+            },
+          })),
+        ]
+      : m.content;
+    return {
+      id: `llmcall-${i}`,
+      role: m.role,
+      content,
+      timestamp: Date.now(),
+    };
+  });
 
   let text = '';
   const toolCalls: LLMCallToolCall[] = [];

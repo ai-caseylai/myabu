@@ -18,6 +18,7 @@ import { manageScheduledTaskTool, manageTriggerTool, manageFileWatchTool } from 
 
 // --- Media tools ---
 import { generateImageTool, processImageTool } from './definitions/mediaTools';
+import { analyzeImageTool, analyzeVideoTool, generateVideoTool } from './definitions/visionTools';
 
 // --- Web tools ---
 import { webSearchTool, httpFetchTool } from './definitions/webTools';
@@ -56,6 +57,9 @@ export function registerBuiltinTools(): void {
   toolRegistry.register(reportPlanTool);
   toolRegistry.register(generateImageTool);
   toolRegistry.register(processImageTool);
+  toolRegistry.register(analyzeImageTool);
+  toolRegistry.register(analyzeVideoTool);
+  toolRegistry.register(generateVideoTool);
   toolRegistry.register(httpFetchTool);
   toolRegistry.register(webSearchTool);
   toolRegistry.register(delegateToAgentTool);

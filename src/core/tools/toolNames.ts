@@ -17,9 +17,12 @@ export const TOOL_NAMES = {
   WEB_SEARCH: 'web_search',
   HTTP_FETCH: 'http_fetch',
 
-  // Image
+  // Image & Vision
   GENERATE_IMAGE: 'generate_image',
   PROCESS_IMAGE: 'process_image',
+  ANALYZE_IMAGE: 'analyze_image',
+  ANALYZE_VIDEO: 'analyze_video',
+  GENERATE_VIDEO: 'generate_video',
 
   // Agent & skill
   USE_SKILL: 'use_skill',

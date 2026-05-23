@@ -44,6 +44,18 @@ const PREFETCH_RULES: ReadonlyArray<{
     tools: [TOOL_NAMES.MANAGE_FILE_WATCH],
   },
   {
+    keywords: ['识别图片', '识别图像', '图片分析', '分析图片', '看图', '图像理解', 'OCR', '图片内容', '这是什么图', 'analyze image', 'vision', 'describe image'],
+    tools: [TOOL_NAMES.ANALYZE_IMAGE],
+  },
+  {
+    keywords: ['识别视频', '分析视频', '视频内容', '视频摘要', 'analyze video', 'video analysis', 'describe video'],
+    tools: [TOOL_NAMES.ANALYZE_VIDEO],
+  },
+  {
+    keywords: ['生成视频', '视频生成', 'generate video', 'video generation', 'create video'],
+    tools: [TOOL_NAMES.GENERATE_VIDEO],
+  },
+  {
     keywords: ['图片', '图像', '照片', '画', '生成图', 'image', 'dall'],
     tools: [TOOL_NAMES.GENERATE_IMAGE, TOOL_NAMES.PROCESS_IMAGE],
   },
