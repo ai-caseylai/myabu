@@ -12,11 +12,13 @@
 import { useSyncExternalStore } from 'react';
 import type { SupportedLocale, LanguageSetting, TranslationDict } from './types';
 import zhCN from './locales/zh-CN';
+import zhTW from './locales/zh-TW';
 import enUS from './locales/en-US';
 
 // Locale dictionary map
 const locales: Record<SupportedLocale, TranslationDict> = {
   'zh-CN': zhCN,
+  'zh-TW': zhTW,
   'en-US': enUS,
 };
 
@@ -26,7 +28,12 @@ const locales: Record<SupportedLocale, TranslationDict> = {
  */
 export function detectSystemLocale(): SupportedLocale {
   const lang = navigator.language || (navigator as { userLanguage?: string }).userLanguage || 'en';
-  return lang.startsWith('zh') ? 'zh-CN' : 'en-US';
+  if (lang.startsWith('zh')) {
+    // zh-TW, zh-HK, zh-MO → Traditional Chinese; zh-CN, zh-SG, plain zh → Simplified
+    if (/zh-(TW|HK|MO)/i.test(lang)) return 'zh-TW';
+    return 'zh-CN';
+  }
+  return 'en-US';
 }
 
 // Internal state management for language

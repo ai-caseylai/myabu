@@ -3,7 +3,7 @@
  * Provides full type safety and IDE autocompletion for translations
  */
 
-export type SupportedLocale = 'zh-CN' | 'en-US';
+export type SupportedLocale = 'zh-CN' | 'zh-TW' | 'en-US';
 export type LanguageSetting = 'system' | SupportedLocale;
 
 /**

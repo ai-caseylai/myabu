@@ -67,6 +67,7 @@ export default function GeneralSection() {
   const languageOptions = [
     { value: 'system', label: t.settings.followSystem },
     { value: 'zh-CN', label: '简体中文' },
+    { value: 'zh-TW', label: '繁體中文' },
     { value: 'en-US', label: 'English' },
   ];
 

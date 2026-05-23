@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useDiscoveryStore } from '@/stores/discoveryStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { useChatStore } from '@/stores/chatStore';
-import { useI18n } from '@/i18n';
+import { useI18n, type SupportedLocale } from '@/i18n';
 import { agentRegistry } from '@/core/agent/registry';
 import AgentEditor from './AgentEditor';
 import { Toggle } from '@/components/ui/toggle';
@@ -30,25 +30,25 @@ function AgentAvatar({ agent, size = 'md' }: { agent: SubagentDefinition; size?:
 }
 
 /** Display name: locale-aware. Falls back to canonical `name` if no override. */
-function displayName(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string {
+function displayName(agent: SubagentDefinition, locale: SupportedLocale): string {
   if (agent.name === 'abu') return 'Abu';
   return agent.displayNames?.[locale] ?? agent.name;
 }
 
 /** Locale-aware accessor for any field that has a `*I18n` companion. */
-function localizedDescription(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string {
+function localizedDescription(agent: SubagentDefinition, locale: SupportedLocale): string {
   return agent.descriptions?.[locale] ?? agent.description;
 }
-function localizedIntro(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string | undefined {
+function localizedIntro(agent: SubagentDefinition, locale: SupportedLocale): string | undefined {
   return agent.intros?.[locale] ?? agent.intro;
 }
-function localizedExpertise(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string[] | undefined {
+function localizedExpertise(agent: SubagentDefinition, locale: SupportedLocale): string[] | undefined {
   return agent.expertiseI18n?.[locale] ?? agent.expertise;
 }
-function localizedSamplePrompts(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string[] | undefined {
+function localizedSamplePrompts(agent: SubagentDefinition, locale: SupportedLocale): string[] | undefined {
   return agent.samplePromptsI18n?.[locale] ?? agent.samplePrompts;
 }
-function localizedTags(agent: SubagentDefinition, locale: 'zh-CN' | 'en-US'): string[] | undefined {
+function localizedTags(agent: SubagentDefinition, locale: SupportedLocale): string[] | undefined {
   return agent.tagsI18n?.[locale] ?? agent.tags;
 }
 

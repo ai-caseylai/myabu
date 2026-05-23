@@ -325,7 +325,7 @@ export interface ToolDefinition {
 
 // --- LLM ---
 
-export type LLMProvider = 'volcengine' | 'bailian' | 'anthropic' | 'openai' | 'deepseek' | 'moonshot' | 'zhipu' | 'minimax' | 'siliconflow' | 'qiniu' | 'openrouter' | 'ollama' | 'lmstudio' | 'local' | 'custom';
+export type LLMProvider = 'volcengine' | 'bailian' | 'tongyi' | 'anthropic' | 'openai' | 'deepseek' | 'moonshot' | 'zhipu' | 'minimax' | 'stepfun' | 'siliconflow' | 'qiniu' | 'openrouter' | 'ollama' | 'lmstudio' | 'local' | 'custom';
 
 // --- Provider Capabilities ---
 
@@ -461,7 +461,7 @@ export interface Skill extends SkillMetadata {
 
 /** Locale code used for i18n overrides. Mirrors SupportedLocale from i18n/types.ts
  *  — declared inline here to avoid pulling the i18n module into core agent code. */
-type AgentLocale = 'zh-CN' | 'en-US';
+type AgentLocale = 'zh-CN' | 'zh-TW' | 'en-US';
 
 export interface SubagentMetadata {
   /** Canonical name — primary key in agentRegistry, also the `@mention` token. */

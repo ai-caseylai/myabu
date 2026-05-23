@@ -10,6 +10,7 @@ export default function LanguageSection() {
   const languageOptions: { value: LanguageSetting; label: string; desc: string }[] = [
     { value: 'system', label: t.settings.followSystem, desc: t.settings.languageDescription },
     { value: 'zh-CN', label: '简体中文', desc: 'Simplified Chinese' },
+    { value: 'zh-TW', label: '繁體中文', desc: 'Traditional Chinese' },
     { value: 'en-US', label: 'English', desc: 'English' },
   ];
 
