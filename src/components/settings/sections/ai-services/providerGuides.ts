@@ -50,6 +50,16 @@ export const PROVIDER_GUIDES: Record<string, ProviderGuideInfo> = {
     url: 'https://cloud.siliconflow.cn/account/ak',
     urlLabel: '硅基流动控制台',
   },
+  stepfun: {
+    hint: '在階躍星辰開放平台獲取 API Key',
+    url: 'https://platform.stepfun.com',
+    urlLabel: '階躍星辰開放平台',
+  },
+  tongyi: {
+    hint: '在阿里雲百鍊 / DashScope 獲取 API Key（支援國際版 dashscope-intl）',
+    url: 'https://bailian.console.aliyun.com/?apiKey=1#/api-key',
+    urlLabel: '阿里雲百鍊控制台（通義千問）',
+  },
   qiniu: {
     hint: '在七牛云控制台获取 AccessKey',
     url: 'https://portal.qiniu.com/developer/ak-sk',

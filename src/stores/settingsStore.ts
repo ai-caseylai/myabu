@@ -97,6 +97,25 @@ export const PROVIDER_CONFIGS = {
       imageGen: true,
     },
   },
+  tongyi: {
+    name: '通義千問 (Tongyi Qwen)',
+    // Alibaba international model studio endpoint — direct Qwen models
+    baseUrl: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+    format: 'openai-compatible',
+    models: [
+      { id: 'qwen3.5-plus', label: 'Qwen3.5 Plus' },
+      { id: 'qwen3-max', label: 'Qwen3 Max' },
+      { id: 'qwen3.5-flash', label: 'Qwen3.5 Flash' },
+      { id: 'qwen-vl-max', label: 'Qwen VL Max (Vision)' },
+      { id: 'qwen-vl-plus', label: 'Qwen VL Plus (Vision)' },
+      { id: 'qwen2.5-vl-72b-instruct', label: 'Qwen2.5 VL 72B (Vision)' },
+      { id: 'qwen2.5-vl-7b-instruct', label: 'Qwen2.5 VL 7B (Vision)' },
+    ],
+    capabilities: {
+      webSearch: { type: 'parameter', paramName: 'enable_search', paramValue: true },
+      imageGen: true,
+    },
+  },
   anthropic: {
     name: 'Anthropic',
     baseUrl: 'https://api.anthropic.com',
@@ -172,12 +191,33 @@ export const PROVIDER_CONFIGS = {
       { id: 'MiniMax-M2.5-highspeed', label: 'MiniMax M2.5 Highspeed' },
     ],
   },
+  stepfun: {
+    name: '階躍星辰 (StepFun)',
+    baseUrl: 'https://api.stepfun.com/v1',
+    format: 'openai-compatible',
+    models: [
+      { id: 'step-2-16k', label: 'Step 2 16K' },
+      { id: 'step-2-32k', label: 'Step 2 32K' },
+      { id: 'step-3', label: 'Step 3' },
+      { id: 'step-3.5', label: 'Step 3.5' },
+      { id: 'step-1v-8k', label: 'Step 1V 8K (Vision)' },
+      { id: 'step-1o-vision-32k', label: 'Step 1o Vision 32K' },
+      { id: 'step-1x', label: 'Step 1X' },
+    ],
+    capabilities: {
+      imageGen: true,
+    },
+  },
   siliconflow: {
     name: '硅基流动 (SiliconFlow)',
     baseUrl: 'https://api.siliconflow.cn',
     format: 'openai-compatible',
     models: [
       { id: 'deepseek-ai/DeepSeek-V3.2', label: 'DeepSeek V3.2' },
+      { id: 'deepseek-ai/DeepSeek-R1', label: 'DeepSeek R1' },
+      { id: 'Qwen/Qwen3.5-plus', label: 'Qwen3.5 Plus' },
+      { id: 'Qwen/Qwen3.5-flash', label: 'Qwen3.5 Flash' },
+      { id: 'Qwen/Qwen2.5-VL-72B-Instruct', label: 'Qwen2.5 VL 72B (Vision)' },
       { id: 'Qwen/Qwen2.5-72B-Instruct', label: 'Qwen 2.5 72B' },
       { id: 'meta-llama/Llama-3.3-70B-Instruct', label: 'Llama 3.3 70B' },
     ],

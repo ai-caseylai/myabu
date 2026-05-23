@@ -56,12 +56,28 @@ const KNOWN_MODELS: Record<string, ModelCapabilities> = {
   // Doubao (Volcengine)
   'doubao-seed-2-0-pro-260215': { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 256000 },
 
+  // Qwen (Bailian / Tongyi) — vision models
+  'qwen-vl-max':                { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 131072 },
+  'qwen-vl-plus':               { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 32768 },
+  'qwen2.5-vl-72b-instruct':    { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 131072 },
+  'qwen2.5-vl-7b-instruct':     { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 32768 },
+  'qwen3.5-plus':               { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 262144 },
+  'qwen3.5-flash':              { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 131072 },
   // Qwen (Bailian) — text-only models, vision requires separate qwen-vl-* models
   'qwen-max':                   { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 262144 },
   'qwen-plus':                  { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 131072 },
 
   // Moonshot
   'moonshot-v1-128k':           { vision: false, thinking: false,              toolResultImages: 'none',       documentBlock: false, maxOutputTokens: 4096,  contextWindow: 128000 },
+
+  // StepFun series
+  'step-2-16k':                 { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 16384, contextWindow: 16384 },
+  'step-2-32k':                 { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 16384, contextWindow: 32768 },
+  'step-3':                     { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 16384, contextWindow: 131072 },
+  'step-3.5':                   { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 262144 },
+  'step-1v-8k':                 { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 8192 },
+  'step-1o-vision-32k':         { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 32768 },
+  'step-1x':                    { vision: false, thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 16384, contextWindow: 16384 },
 
   // MiniMax series (M2.7 supports vision via OpenAI-compatible image_url format)
   'MiniMax-M2.7':              { vision: true,  thinking: false,              toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192,  contextWindow: 204800 },
@@ -136,8 +152,11 @@ export function resolveCapabilities(modelId: string): ModelCapabilities {
   }
   if (/deepseek/i.test(id)) return DEEPSEEK_DEFAULT;
 
+  if (/qwen.*vl/i.test(id)) return { vision: true, thinking: false, toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 131072 };
   if (/qwen/i.test(id)) return QWEN_DEFAULT;
   if (/doubao|seed/i.test(id)) return { ...GPT_MODERN_DEFAULT, maxOutputTokens: 8192 };
+  if (/step.*1o.*vision|step.*1v/i.test(id)) return { vision: true, thinking: false, toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 32768, contextWindow: 32768 };
+  if (/step/i.test(id)) return { ...FALLBACK_DEFAULT, vision: true, maxOutputTokens: 16384 };
   if (/minimax.*m2\.7/i.test(id)) return { vision: true, thinking: false, toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192, contextWindow: 204800 };
   if (/minimax/i.test(id)) return { vision: false, thinking: false, toolResultImages: 'workaround', documentBlock: false, maxOutputTokens: 8192, contextWindow: 204800 };
   if (/moonshot|kimi/i.test(id)) return { ...FALLBACK_DEFAULT, vision: false };

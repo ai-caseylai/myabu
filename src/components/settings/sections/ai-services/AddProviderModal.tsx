@@ -55,6 +55,8 @@ const CLOUD_PROVIDERS: { id: LLMProvider; label: string }[] = [
   { id: 'moonshot', label: 'Moonshot' },
   { id: 'zhipu', label: 'Zhipu AI' },
   { id: 'minimax', label: 'MiniMax' },
+  { id: 'stepfun', label: 'StepFun' },
+  { id: 'tongyi', label: 'Tongyi Qwen' },
   { id: 'volcengine', label: 'Volcengine' },
   { id: 'bailian', label: 'Bailian' },
   { id: 'siliconflow', label: 'SiliconFlow' },
