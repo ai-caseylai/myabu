@@ -1,9 +1,30 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Tool count stability > total builtin tool count matches snapshot 1`] = `37`;
+exports[`Tool count stability > total builtin tool count matches snapshot 1`] = `40`;
 
 exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
 [
+  {
+    "name": "analyze_image",
+    "paramNames": [
+      "image_path",
+      "prompt",
+    ],
+    "requiredParams": [
+      "image_path",
+    ],
+  },
+  {
+    "name": "analyze_video",
+    "paramNames": [
+      "frame_count",
+      "prompt",
+      "video_path",
+    ],
+    "requiredParams": [
+      "video_path",
+    ],
+  },
   {
     "name": "clipboard_read",
     "paramNames": [],
@@ -88,6 +109,16 @@ exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
       "save_path",
       "size",
       "style",
+    ],
+    "requiredParams": [
+      "prompt",
+    ],
+  },
+  {
+    "name": "generate_video",
+    "paramNames": [
+      "prompt",
+      "save_path",
     ],
     "requiredParams": [
       "prompt",
