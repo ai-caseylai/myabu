@@ -8,6 +8,8 @@ import TaskProgressPanel from './TaskProgressPanel';
 import WorkspaceSection from './WorkspaceSection';
 import ContextSection from './ContextSection';
 import PreviewPanel from './PreviewPanel';
+import SerialPortPanel from './SerialPortPanel';
+import WebSocketPanel from './WebSocketPanel';
 
 const PANEL_WIDTH = 280;
 const PREVIEW_WIDTH = 420;
@@ -95,14 +97,9 @@ export default function RightPanel() {
   const hasWorkspace = !!conversation?.workspacePath;
 
   // Reset auto-expand flag when switching conversations
-  // Also auto-collapse if new conversation has no workspace
   const conversationId = conversation?.id ?? null;
   useEffect(() => {
     autoExpandedRef.current = false;
-    if (!conversation?.workspacePath && !collapsed) {
-      setRightPanelCollapsed(true);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversationId]);
 
   // Auto-expand: only when workspace is attached (meaningful context)
@@ -147,8 +144,8 @@ export default function RightPanel() {
   const defaultPreviewWidth = isWidePreview ? PREVIEW_WIDTH_WIDE : PREVIEW_WIDTH;
   const currentWidth = dragWidth ?? (showPreview ? defaultPreviewWidth : PANEL_WIDTH);
 
-  // Hide panel when not in chat view or no conversation has started yet
-  if (viewMode !== 'chat' || (!hasMessages && !showPreview)) {
+  // Hide panel when not in chat view
+  if (viewMode !== 'chat') {
     return null;
   }
 
@@ -192,6 +189,8 @@ export default function RightPanel() {
               {/* Workspace with files inside */}
               <WorkspaceSection />
               <div className="border-t border-[var(--abu-border)]" />
+              <SerialPortPanel />
+              <WebSocketPanel />
               <ContextSection />
             </div>
           </ScrollArea>

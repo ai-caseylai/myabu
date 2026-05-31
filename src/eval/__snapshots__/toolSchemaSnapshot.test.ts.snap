@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Tool count stability > total builtin tool count matches snapshot 1`] = `40`;
+exports[`Tool count stability > total builtin tool count matches snapshot 1`] = `51`;
 
 exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
 [
@@ -164,6 +164,11 @@ exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
     "requiredParams": [
       "path",
     ],
+  },
+  {
+    "name": "list_serial_ports",
+    "paramNames": [],
+    "requiredParams": [],
   },
   {
     "name": "log_task_completion",
@@ -375,6 +380,53 @@ exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
     ],
   },
   {
+    "name": "serial_close",
+    "paramNames": [
+      "alias",
+    ],
+    "requiredParams": [
+      "alias",
+    ],
+  },
+  {
+    "name": "serial_open",
+    "paramNames": [
+      "alias",
+      "baud_rate",
+      "data_bits",
+      "parity",
+      "path",
+      "stop_bits",
+      "timeout_ms",
+    ],
+    "requiredParams": [
+      "alias",
+      "path",
+      "baud_rate",
+    ],
+  },
+  {
+    "name": "serial_read",
+    "paramNames": [
+      "alias",
+      "max_bytes",
+    ],
+    "requiredParams": [
+      "alias",
+    ],
+  },
+  {
+    "name": "serial_write",
+    "paramNames": [
+      "alias",
+      "data",
+    ],
+    "requiredParams": [
+      "alias",
+      "data",
+    ],
+  },
+  {
     "name": "skill_manage",
     "paramNames": [
       "action",
@@ -508,6 +560,62 @@ exports[`Tool schema snapshot > all tool schemas match snapshot 1`] = `
       "path",
       "content",
     ],
+  },
+  {
+    "name": "ws_connect",
+    "paramNames": [
+      "alias",
+      "url",
+    ],
+    "requiredParams": [
+      "alias",
+      "url",
+    ],
+  },
+  {
+    "name": "ws_disconnect",
+    "paramNames": [
+      "alias",
+    ],
+    "requiredParams": [
+      "alias",
+    ],
+  },
+  {
+    "name": "ws_send",
+    "paramNames": [
+      "alias",
+      "data",
+    ],
+    "requiredParams": [
+      "alias",
+      "data",
+    ],
+  },
+  {
+    "name": "ws_server_send",
+    "paramNames": [
+      "alias",
+      "data",
+    ],
+    "requiredParams": [
+      "alias",
+      "data",
+    ],
+  },
+  {
+    "name": "ws_server_start",
+    "paramNames": [
+      "port",
+    ],
+    "requiredParams": [
+      "port",
+    ],
+  },
+  {
+    "name": "ws_server_stop",
+    "paramNames": [],
+    "requiredParams": [],
   },
 ]
 `;

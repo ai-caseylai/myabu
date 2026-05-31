@@ -46,6 +46,7 @@ import { triggerEngine } from '@/core/trigger/triggerEngine';
 import { imChannelRouter } from '@/core/im/channelRouter';
 import { startTraySync, stopTraySync } from '@/core/im/traySync';
 import { startInboundDispatcher, stopInboundDispatcher } from '@/core/im/inboundDispatcher';
+import { startWsAutoReply, stopWsAutoReply } from '@/core/wsAutoReply';
 import { startFeishuWsManager, stopFeishuWsManager } from '@/core/im/feishuWsManager';
 import { loadIMPlugins } from '@/core/im/pluginLoader';
 import { stopAllHeartbeats } from '@/core/im/pluginHeartbeat';
@@ -193,6 +194,9 @@ function App() {
     initMCPStoreSync();
     sendConsolePing();
 
+    // Always open right panel on startup
+    useSettingsStore.getState().setRightPanelCollapsed(false);
+
     // Hydrate API keys from the encrypted secret store. During Phase 2 the
     // plaintext apiKey is still persisted via localStorage as a fallback,
     // so a transient failure here is logged but non-fatal.
@@ -297,6 +301,7 @@ function App() {
         }
       }).catch(() => {});
       startInboundDispatcher();
+      startWsAutoReply();
       startTraySync();
       startFeishuWsManager();
     };
@@ -306,6 +311,7 @@ function App() {
       triggerEngine.stop();
       imChannelRouter.stop();
       stopInboundDispatcher();
+      stopWsAutoReply();
       stopTraySync();
       stopFeishuWsManager();
       stopAllHeartbeats();

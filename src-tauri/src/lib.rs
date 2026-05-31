@@ -21,6 +21,8 @@ mod secrets;
 mod atomic_write;
 mod notice;
 mod notice_db;
+mod serial;
+mod websocket;
 
 /// Maximum number of output lines to collect from a shell command.
 /// Prevents OOM when commands produce unbounded output.
@@ -1211,6 +1213,8 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .manage(McpState::default())
+        .manage(serial::SerialState::default())
+        .manage(websocket::WsState::default())
         .setup(|app| {
             // Initialize encrypted secret storage. On macOS the ciphertext
             // file lives in app_data_dir (created lazily); on Windows/Linux
@@ -1252,6 +1256,16 @@ pub fn run() {
                     eprintln!("[notice_db] Failed to init: {}. Audit/inbox will be unavailable.", e);
                 }
             }
+
+            // Auto-start WebSocket server on port 18081
+            let ws_app = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                let state = ws_app.state::<websocket::WsState>();
+                match websocket::ws_server_start_inner(ws_app.clone(), &state, 18081).await {
+                    Ok(msg) => eprintln!("[WsServer] {}", msg),
+                    Err(e) => eprintln!("[WsServer] Auto-start failed: {}", e),
+                }
+            });
 
             // Build tray menu — bilingual labels for cross-locale compatibility
             let show_item = MenuItem::with_id(app, "show", "Show Abu / 显示窗口", true, None::<&str>)?;
@@ -1354,7 +1368,18 @@ pub fn run() {
             atomic_write::atomic_write_text,
             atomic_write::atomic_write_with_backup,
             atomic_write::restore_from_backup,
-            atomic_write::cleanup_old_backups
+            atomic_write::cleanup_old_backups,
+            serial::list_serial_ports,
+            serial::serial_open,
+            serial::serial_read,
+            serial::serial_write,
+            serial::serial_close,
+            websocket::ws_connect,
+            websocket::ws_send,
+            websocket::ws_disconnect,
+            websocket::ws_server_start,
+            websocket::ws_server_stop,
+            websocket::ws_server_send
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

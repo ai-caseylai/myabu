@@ -67,6 +67,21 @@ export const TOOL_NAMES = {
   // Workspace
   REQUEST_WORKSPACE: 'request_workspace',
 
+  // WebSocket
+  WS_CONNECT: 'ws_connect',
+  WS_SEND: 'ws_send',
+  WS_DISCONNECT: 'ws_disconnect',
+  WS_SERVER_START: 'ws_server_start',
+  WS_SERVER_STOP: 'ws_server_stop',
+  WS_SERVER_SEND: 'ws_server_send',
+
+  // Serial port
+  LIST_SERIAL_PORTS: 'list_serial_ports',
+  SERIAL_OPEN: 'serial_open',
+  SERIAL_READ: 'serial_read',
+  SERIAL_WRITE: 'serial_write',
+  SERIAL_CLOSE: 'serial_close',
+
   // Tool discovery
   TOOL_SEARCH: 'tool_search',
 } as const;

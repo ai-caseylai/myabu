@@ -36,6 +36,12 @@ import { testSkillTriggerTool, improveSkillDescriptionTool } from './definitions
 import { skillViewTool } from './definitions/skillViewTools';
 import { skillManageTool } from './definitions/skillManageTool';
 
+// --- WebSocket tools ---
+import { wsConnectTool, wsSendTool, wsDisconnectTool, wsServerStartTool, wsServerStopTool, wsServerSendTool } from './definitions/websocketTools';
+
+// --- Serial tools ---
+import { listSerialPortsTool, serialOpenTool, serialReadTool, serialWriteTool, serialCloseTool } from './definitions/serialTools';
+
 // --- Tool discovery ---
 import { toolSearchTool } from './definitions/toolSearchTool';
 
@@ -84,4 +90,15 @@ export function registerBuiltinTools(): void {
   toolRegistry.register(skillViewTool);
   toolRegistry.register(skillManageTool);
   toolRegistry.register(toolSearchTool);
+  toolRegistry.register(wsConnectTool);
+  toolRegistry.register(wsSendTool);
+  toolRegistry.register(wsDisconnectTool);
+  toolRegistry.register(wsServerStartTool);
+  toolRegistry.register(wsServerStopTool);
+  toolRegistry.register(wsServerSendTool);
+  toolRegistry.register(listSerialPortsTool);
+  toolRegistry.register(serialOpenTool);
+  toolRegistry.register(serialReadTool);
+  toolRegistry.register(serialWriteTool);
+  toolRegistry.register(serialCloseTool);
 }
