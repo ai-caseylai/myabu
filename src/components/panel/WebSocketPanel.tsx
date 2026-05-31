@@ -42,6 +42,17 @@ export default function WebSocketPanel() {
   const [serverRunning, setServerRunning] = useState(false);
   const [clients, setClients] = useState<string[]>([]);
 
+  // Detect if server is already running (auto-started by Rust)
+  useEffect(() => {
+    const ws = new WebSocket('ws://127.0.0.1:18081');
+    ws.onopen = () => {
+      setServerRunning(true);
+      ws.close();
+    };
+    ws.onerror = () => { /* not running */ };
+    return () => { ws.close(); };
+  }, []);
+
   // Shared
   const [message, setMessage] = useState('');
   const [log, setLog] = useState('');
