@@ -356,7 +356,7 @@ pub async fn ws_server_start_inner(
         }
     }
 
-    let addr = format!("127.0.0.1:{port}");
+    let addr = format!("0.0.0.0:{port}");
     let listener = TcpListener::bind(&addr)
         .await
         .map_err(|e| format!("Failed to bind {addr}: {e}"))?;
@@ -384,13 +384,8 @@ pub async fn ws_server_start_inner(
                 }
             };
 
-            // Get a fresh counter value
-            let alias = {
-                let ws_state = app_server.state::<WsState>();
-                let mut counter = ws_state.server_client_counter.lock().await;
-                *counter += 1;
-                format!("client-{counter}")
-            };
+            // Use peer IP as alias for consistent sessions across reconnects
+            let alias = format!("ws-{}", peer.ip());
 
             eprintln!("[WsServer] Client connected: {alias} ({peer})");
 
