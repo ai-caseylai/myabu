@@ -3,7 +3,10 @@
  * runs the Agent to respond to incoming WebSocket messages.
  *
  * Flow:
- *   ws-message event → create conversation → runAgentLoop → ws_send reply
+ *   ws-message event → get or create conversation for this alias → runAgentLoop → ws_send reply
+ *
+ * Each WebSocket client alias gets ONE persistent conversation (session).
+ * Subsequent messages from the same alias continue in the same conversation.
  */
 
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
@@ -12,6 +15,9 @@ import { useChatStore } from '@/stores/chatStore';
 import { runAgentLoop } from '@/core/agent/agentLoop';
 
 let unlisten: UnlistenFn | null = null;
+
+/** Map client alias → conversationId for persistent sessions */
+const sessions = new Map<string, string>();
 
 interface WsMessagePayload {
   alias: string;
@@ -24,29 +30,40 @@ export async function startWsAutoReply(): Promise<void> {
   console.log('[WsAutoReply] Starting...');
 
   unlisten = await listen<WsMessagePayload>('ws-message', async (event) => {
-    console.log('[WsAutoReply] EVENT received:', event.payload.alias, event.payload.data.slice(0, 50));
     const { alias, data } = event.payload;
 
-    // Skip system messages (close, error signals)
-    if (data.startsWith('[connection closed') || data.startsWith('[error]') || data.startsWith('[binary')) {
+    // Handle client disconnect — remove session
+    if (data.startsWith('[connection closed')) {
+      sessions.delete(alias);
+      console.log(`[WsAutoReply] Session closed for "${alias}"`);
       return;
     }
 
-    // Skip empty messages
+    // Skip error / binary signals
+    if (data.startsWith('[error]') || data.startsWith('[binary')) {
+      return;
+    }
+
     if (!data.trim()) return;
 
     console.log(`[WsAutoReply] Received on "${alias}": ${data.slice(0, 100)}`);
 
     try {
-      // Create a hidden conversation (same pattern as scheduler / trigger engine)
       const chatStore = useChatStore.getState();
-      const convId = chatStore.createConversation(null, { skipActivate: true });
-      chatStore.renameConversation(convId, `WS:${alias}: ${data.slice(0, 40)}`);
 
-      // Run the agent loop
+      // Get or create conversation for this alias
+      let convId = sessions.get(alias);
+      if (!convId) {
+        convId = chatStore.createConversation(null, { skipActivate: true });
+        chatStore.renameConversation(convId, `WS:${alias}`);
+        sessions.set(alias, convId);
+        console.log(`[WsAutoReply] New session "${alias}" → ${convId}`);
+      }
+
+      // Run the agent loop with conversation history
       const result = await runAgentLoop(convId, data);
 
-      // Get the latest conversation state (after agent loop added messages)
+      // Get the latest conversation state
       const latestState = useChatStore.getState();
       const conv = latestState.conversations[convId];
       const messages = conv?.messages ?? [];
@@ -59,7 +76,6 @@ export async function startWsAutoReply(): Promise<void> {
           if (typeof msg.content === 'string') {
             replyText = msg.content;
           } else if (Array.isArray(msg.content)) {
-            // Handle content blocks: concat text blocks
             const parts = msg.content
               .filter((b: { type: string; text?: string }) => b.type === 'text')
               .map((b: { type: string; text?: string }) => b.text || '')
@@ -70,7 +86,6 @@ export async function startWsAutoReply(): Promise<void> {
         }
       }
 
-      // Send the reply back via WebSocket
       await invoke('ws_send', { alias, data: replyText });
       console.log(`[WsAutoReply] Replied to "${alias}" with ${replyText.length} chars`);
     } catch (err) {
@@ -84,5 +99,6 @@ export async function startWsAutoReply(): Promise<void> {
 export function stopWsAutoReply(): void {
   unlisten?.();
   unlisten = null;
+  sessions.clear();
   console.log('[WsAutoReply] Stopped');
 }
